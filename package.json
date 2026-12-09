@@ -1,0 +1,14 @@
+{
+  "name": "zhubanov-cloud-2",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
+  "scripts": {
+    "build": "npm ci --include=dev --prefix client && VITE_API_URL=${VITE_API_URL:-/} npm run build --prefix client",
+    "start": "cd server && NODE_ENV=production node index.js",
+    "postinstall": "npm ci --prefix server",
+    "test": "npm test --prefix server"
+  }
+}
