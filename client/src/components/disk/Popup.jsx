@@ -4,14 +4,14 @@ import {useDispatch, useSelector} from "react-redux";
 import {setPopupDisplay} from "../../reducers/fileReducer";
 import {createDir} from "../../actions/file";
 
-const Popup = () => {
+const Popup = ({onCreated}) => {
     const [dirName, setDirName] = useState('')
     const popupDisplay = useSelector(state => state.files.popupDisplay)
     const currentDir = useSelector(state => state.files.currentDir)
     const dispatch = useDispatch()
 
-    function createHandler() {
-        dispatch(createDir(currentDir, dirName))
+    async function createHandler() {
+        if (await dispatch(createDir(currentDir, dirName))) {setDirName(''); onCreated()}
     }
 
     return (

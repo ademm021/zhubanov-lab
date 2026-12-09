@@ -1,6 +1,7 @@
 {
-  "serverPort": 5001,
-  "dbUrl": "mongodb://127.0.0.1:27017/mern_cloud",
+  "serverPort": 5002,
+  "dbUrl": "mongodb://127.0.0.1:27018/mern_cloud_student2",
   "secretKey": "local-study-secret-change-before-deploy",
-  "filePath": "./files"
+  "filePath": "./files",
+  "staticPath": "./static"
 }

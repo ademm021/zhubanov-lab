@@ -29,3 +29,24 @@ test('production serves the client and deep links while keeping API and assets d
         assert.equal((await fetch(base+'/assets/missing.js')).status,404)
     } finally {await new Promise(resolve=>server.close(resolve));await fs.rm(root,{recursive:true,force:true})}
 })
+
+
+test('imported file and avatar routes accept authenticated requests and retain upload parsing',async()=>{
+    const jwt=require('jsonwebtoken')
+    const config=require('config')
+    const server=createApp({production:false}).listen(0,'127.0.0.1')
+    await new Promise(resolve=>server.once('listening',resolve))
+    const base='http://127.0.0.1:'+server.address().port
+    const headers={Authorization:'Bearer '+jwt.sign({id:'000000000000000000000001'},config.get('secretKey'))}
+    try {
+        for(const route of ['/api/files/upload','/api/files/avatar']) {
+            const response=await fetch(base+route,{method:'POST',headers,body:new FormData()})
+            assert.equal(response.status,400,route+' is routed to the imported controller')
+        }
+        const body=new FormData()
+        body.append('file',new Blob(['not an image'],{type:'text/plain'}),'fake.png')
+        const response=await fetch(base+'/api/files/avatar',{method:'POST',headers,body})
+        assert.equal(response.status,400)
+        assert.equal((await response.json()).message,'Поддерживаются PNG, JPEG и WebP')
+    } finally {await new Promise(resolve=>server.close(resolve))}
+})

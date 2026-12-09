@@ -15,7 +15,10 @@ export default function Navbar() {
             </NavLink>
             <div className="nav-caption">ВАШ ЦИФРОВОЙ КАМПУС</div>
             <nav className="side-nav" aria-label="Основная навигация">
-                {isAuth ? <NavLink exact to="/" activeClassName="selected"><span>▦</span> Мои материалы <b>↗</b></NavLink> : <>
+                {isAuth ? <>
+                    <NavLink exact to="/" activeClassName="selected"><span>▦</span> Мои материалы <b>↗</b></NavLink>
+                    <NavLink to="/profile" activeClassName="selected"><span>○</span> Профиль <b>↗</b></NavLink>
+                </> : <>
                     <NavLink to="/login" activeClassName="selected"><span>↗</span> Вход в кампус <b>↗</b></NavLink>
                     <NavLink to="/registration" activeClassName="selected"><span>＋</span> Регистрация</NavLink>
                 </>}
